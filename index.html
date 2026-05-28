@@ -4,15 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Turbo — Cuba's Discovery & Booking Platform</title>
-<meta name="description" content="Turbo es la app para descubrir, reservar y vivir lo mejor de Cuba: casas, paladares, tours y eventos. Hecho en Cuba, para Cuba." />
+<meta name="description" content="Descubre, reserva y vive Cuba. Casas, paladares, tours y eventos en una sola app." />
 <meta property="og:title" content="Turbo — Cuba's Discovery & Booking Platform" />
-<meta property="og:description" content="Descubre · Reserva · Vive. Casas, paladares, tours y eventos. La app de Cuba." />
+<meta property="og:description" content="Descubre · Reserva · Vive. Hecho en Cuba, para Cuba." />
 <meta property="og:image" content="assets/social.jpg" />
 
-<link rel="icon" type="image/png" href="assets/screen1.png" />
+<link rel="icon" type="image/svg+xml" href="assets/Turbo_Marca_1.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Anton&display=swap" rel="stylesheet" />
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -25,29 +25,13 @@
     theme: {
       extend: {
         colors: {
-          turbo: {
-            50:  '#fff1f3',
-            100: '#ffe1e6',
-            200: '#ffc7d0',
-            300: '#ff9eae',
-            400: '#ff6481',
-            500: '#ff2e58',
-            600: '#ff0033', /* brand red */
-            700: '#d60030',
-            800: '#a30024',
-            900: '#5c0014',
-          },
-          ink: {
-            900: '#08070a',
-            800: '#0d0c10',
-            700: '#15131a',
-            600: '#1c1a23',
-            500: '#2a2733',
-          }
+          turbo: { 500:'#ff2e58', 600:'#ff003d', 700:'#d60030', 900:'#5c0014' },
+          ink:   { 950:'#0a0a0a', 900:'#0f0f10', 800:'#161618', 700:'#1f1f22' },
+          cream: '#f5f0e8',
         },
         fontFamily: {
-          sans: ['Inter', 'system-ui', 'sans-serif'],
-          display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          sans: ['Inter','system-ui','sans-serif'],
+          display: ['Anton','Impact','sans-serif'],
         },
       }
     }
@@ -55,527 +39,550 @@
 </script>
 
 <style>
-  html, body { background: #08070a; color: #fff; }
-  body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
+  * { -webkit-font-smoothing: antialiased; }
+  html, body { background:#0a0a0a; color:#fff; }
+  body { font-family:'Inter',system-ui,sans-serif; overflow-x:hidden; }
+  .font-display { font-family:'Anton', Impact, sans-serif; letter-spacing:-0.01em; line-height:0.9; text-transform:uppercase; }
 
-  /* Gradient text */
-  .grad-text {
-    background: linear-gradient(135deg,#fff 0%,#fff 40%,#ff6481 70%,#ff0033 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .red-text {
-    background: linear-gradient(135deg,#ff0033 0%,#ff6481 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  /* Hero text reveal */
+  .word { display:inline-block; overflow:hidden; vertical-align:top; }
+  .word > span { display:inline-block; transform:translateY(110%); }
 
-  /* Animated background blobs */
-  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; pointer-events: none; }
-  @keyframes float-y { 0%,100%{transform: translateY(0) translateX(0)} 50%{transform: translateY(-30px) translateX(20px)} }
-  @keyframes float-y2 { 0%,100%{transform: translateY(0) translateX(0)} 50%{transform: translateY(40px) translateX(-25px)} }
-  .blob-a { background:#ff0033; width:520px; height:520px; animation: float-y 12s ease-in-out infinite; }
-  .blob-b { background:#7a1aff; width:440px; height:440px; animation: float-y2 14s ease-in-out infinite; }
-  .blob-c { background:#ff6481; width:380px; height:380px; animation: float-y 18s ease-in-out infinite; }
-
-  /* Grid backdrop */
-  .grid-bg {
-    background-image:
-      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  }
-
-  /* Glass card */
-  .glass {
-    background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,.08);
-  }
-  .glass:hover { border-color: rgba(255,0,51,.4); }
-
-  /* Phone mockup */
-  .phone {
-    position: relative; border-radius: 38px; padding: 10px;
-    background: linear-gradient(160deg,#1c1a23,#08070a);
-    border: 1px solid rgba(255,255,255,.08);
+  /* Phone */
+  .phone-shell {
+    position:relative; border-radius:42px; padding:9px;
+    background:linear-gradient(160deg,#222,#0a0a0a);
     box-shadow:
-      0 60px 120px -40px rgba(255,0,51,.4),
-      0 30px 60px -30px rgba(0,0,0,.8),
-      inset 0 1px 0 rgba(255,255,255,.08);
+      0 0 0 1px rgba(255,255,255,.08),
+      0 60px 100px -30px rgba(0,0,0,.8),
+      0 30px 60px -20px rgba(255,0,61,.25),
+      inset 0 1px 0 rgba(255,255,255,.1);
   }
-  .phone img { display:block; width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
-  .phone::before {
-    content:''; position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-    width: 90px; height: 22px; background: #08070a; border-radius: 999px; z-index: 2;
+  .phone-shell::before {
+    content:''; position:absolute; top:18px; left:50%; transform:translateX(-50%);
+    width:96px; height:24px; background:#0a0a0a; border-radius:999px; z-index:5;
   }
+  .phone-screens { position:relative; border-radius:32px; overflow:hidden; aspect-ratio: 9 / 19.5; }
+  .phone-screens > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .6s ease; }
+  .phone-screens > img.active { opacity:1; }
 
-  /* Hover tilt */
-  .tilt { transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
-  .tilt:hover { transform: rotateY(-6deg) rotateX(4deg) translateY(-6px); }
+  /* Pinned section panels */
+  .pin-panel { position:absolute; inset:0; display:flex; align-items:center; opacity:0; pointer-events:none; transition: opacity .6s ease; }
+  .pin-panel.active { opacity:1; pointer-events:auto; }
 
-  /* CTA buttons */
-  .btn-primary {
-    background: linear-gradient(135deg,#ff0033,#ff2e58);
-    box-shadow: 0 20px 40px -15px rgba(255,0,51,.6), inset 0 1px 0 rgba(255,255,255,.25);
-    transition: all .25s ease;
+  /* Background color blocks */
+  .bg-block { transition: background-color .8s ease, color .8s ease; }
+
+  /* Buttons */
+  .btn-pill {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:#fff; color:#0a0a0a; padding:14px 26px; border-radius:999px;
+    font-weight:700; font-size:14px; transition: transform .2s ease, background .2s ease;
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 28px 50px -15px rgba(255,0,51,.75), inset 0 1px 0 rgba(255,255,255,.3); }
-  .btn-ghost {
-    background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.12);
-    transition: all .25s ease;
+  .btn-pill:hover { transform: translateY(-2px); background:#f5f0e8; }
+  .btn-outline {
+    display:inline-flex; align-items:center; gap:.5rem;
+    border:1.5px solid currentColor; padding:13px 26px; border-radius:999px;
+    font-weight:600; font-size:14px; transition: all .2s ease;
   }
-  .btn-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); }
+  .btn-outline:hover { background:currentColor; }
+  .btn-outline:hover span, .btn-outline:hover svg { color:#0a0a0a; mix-blend-mode: difference; }
 
   /* Marquee */
-  .marquee { display: flex; gap: 56px; animation: marq 30s linear infinite; }
-  @keyframes marq { 0%{transform: translateX(0)} 100%{transform: translateX(-50%)} }
-
-  /* Reveal */
-  .reveal { opacity: 0; transform: translateY(40px); }
-
-  /* Section divider */
-  .divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,0,51,.4), transparent);
-  }
+  .marquee-track { display:flex; gap:48px; animation: marq 28s linear infinite; }
+  @keyframes marq { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
 
   /* Custom scrollbar */
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #08070a; }
-  ::-webkit-scrollbar-thumb { background: #2a2733; border-radius: 999px; }
-  ::-webkit-scrollbar-thumb:hover { background: #ff0033; }
+  ::-webkit-scrollbar { width:0; height:0; }
 
-  /* Pin badge animation */
-  @keyframes ping-slow { 0%{transform: scale(1); opacity:.8} 80%,100%{transform: scale(2.5); opacity:0} }
-  .ping { animation: ping-slow 2.4s cubic-bezier(0,0,.2,1) infinite; }
+  /* Underline progress for pin nav */
+  .progress-dot { position:relative; width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,.2); transition:all .3s ease; }
+  .progress-dot.on { background:#ff003d; box-shadow:0 0 16px #ff003d; transform:scale(1.4); }
 
-  /* Logo mark */
-  .logo-mark {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: #ff0033; display:inline-flex; align-items:center; justify-content:center;
-    box-shadow: 0 8px 24px -4px rgba(255,0,51,.6);
+  /* Big number outlines */
+  .num-outline {
+    -webkit-text-stroke: 2px rgba(255,255,255,.1);
+    color: transparent;
   }
 
-  /* Star burst */
-  .glow-ring {
-    background: radial-gradient(circle at center, rgba(255,0,51,.35), transparent 60%);
+  /* Bento card hover */
+  .bento { transition: transform .4s ease, border-color .4s ease; }
+  .bento:hover { transform: translateY(-4px); }
+
+  /* Form */
+  .field {
+    width:100%; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+    border-radius:14px; padding:14px 16px; font-size:14px; color:#fff;
+    transition: border-color .2s ease;
   }
+  .field:focus { outline:none; border-color:#ff003d; }
+  .field::placeholder { color:rgba(255,255,255,.35); }
 
   @media (max-width: 768px) {
-    .blob { filter: blur(60px); opacity: .35; }
+    .pin-panel { padding-top: 60vh; align-items:flex-start; }
   }
 </style>
 </head>
-<body class="bg-ink-900 text-white">
+<body class="bg-ink-950 text-white">
 
-<!-- ============== NAV ============== -->
-<header class="fixed top-0 inset-x-0 z-50">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-3 group">
-      <img src="assets/Turbo_Marca_1.svg" alt="Turbo" class="h-9 w-auto" />
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md" id="nav" style="background:rgba(10,10,10,0.6); border-bottom:1px solid rgba(255,255,255,.06);">
+  <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center">
+      <img src="assets/Turbo_Marca_1.svg" alt="Turbo" class="h-8 w-auto" />
     </a>
-
     <nav class="hidden md:flex items-center gap-8 text-sm text-white/70">
-      <a href="#features" class="hover:text-white transition">Features</a>
+      <a href="#discover" class="hover:text-white transition">Producto</a>
       <a href="#categories" class="hover:text-white transition">Categorías</a>
-      <a href="#stats" class="hover:text-white transition">Plataforma</a>
       <a href="#business" class="hover:text-white transition">Para Negocios</a>
       <a href="#faq" class="hover:text-white transition">FAQ</a>
     </nav>
-
-    <div class="flex items-center gap-3">
-      <a href="#download" class="hidden md:inline-flex btn-ghost px-4 py-2 rounded-full text-sm font-medium">Login</a>
-      <a href="#download" class="btn-primary px-5 py-2.5 rounded-full text-sm font-semibold">Descargar</a>
-    </div>
+    <a href="#download" class="btn-pill text-xs px-5 py-2.5">Descargar</a>
   </div>
 </header>
 
 <!-- ============== HERO ============== -->
-<section class="relative pt-36 pb-24 md:pt-44 md:pb-32 overflow-hidden">
-  <div class="absolute inset-0 grid-bg"></div>
-  <div class="blob blob-a -top-32 -left-24"></div>
-  <div class="blob blob-b top-40 -right-24"></div>
+<section class="relative min-h-[100svh] flex items-center pt-24 pb-12 overflow-hidden">
+  <!-- Background glow -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/4 -left-32 w-[600px] h-[600px] rounded-full" style="background:radial-gradient(circle,#ff003d 0%,transparent 60%); opacity:.35; filter:blur(60px);"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full" style="background:radial-gradient(circle,#5c0014 0%,transparent 60%); opacity:.5; filter:blur(80px);"></div>
+  </div>
 
-  <div class="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
-    <!-- Copy -->
+  <div class="relative max-w-[1400px] mx-auto px-6 grid lg:grid-cols-12 gap-10 items-center w-full">
     <div class="lg:col-span-7">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-medium text-white/80 reveal">
-        <span class="relative flex h-2 w-2">
-          <span class="ping absolute inline-flex h-full w-full rounded-full bg-turbo-600"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-turbo-600"></span>
-        </span>
-        Hecho en Cuba · v1.0 disponible pronto
+      <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-turbo-500">
+        <span class="w-2 h-2 rounded-full bg-turbo-600 animate-pulse"></span>
+        Cuba's Discovery Platform · v1.0
       </div>
 
-      <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-[88px] leading-[0.95] mt-6 tracking-tight">
-        <span class="grad-text reveal inline-block">Descubre.</span><br/>
-        <span class="grad-text reveal inline-block">Reserva.</span><br/>
-        <span class="red-text reveal inline-block">Vive Cuba.</span>
+      <h1 class="font-display text-[clamp(68px,11vw,180px)] mt-6 text-white">
+        <div class="word"><span class="hero-w">Descubre.</span></div>
+        <div class="word"><span class="hero-w">Reserva.</span></div>
+        <div class="word"><span class="hero-w text-turbo-600">Vive Cuba.</span></div>
       </h1>
 
-      <p class="mt-7 text-lg md:text-xl text-white/70 max-w-xl leading-relaxed reveal">
-        La primera plataforma todo-en-uno para encontrar casas, paladares, tours y eventos en Cuba —
-        con reservas instantáneas, reseñas reales y un asistente inteligente que conoce la isla.
+      <p class="text-white/60 text-lg md:text-xl max-w-xl mt-8 leading-relaxed">
+        La app todo-en-uno para casas, paladares, tours y eventos en Cuba.
+        Reservas instantáneas. Reseñas reales. Hecho en la isla.
       </p>
 
-      <div class="mt-10 flex flex-wrap gap-4 reveal">
-        <a href="#download" class="btn-primary px-7 py-4 rounded-full font-semibold inline-flex items-center gap-2">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+      <div class="flex flex-wrap gap-3 mt-10">
+        <a href="#download" class="btn-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           App Store
         </a>
-        <a href="#download" class="btn-ghost px-7 py-4 rounded-full font-semibold inline-flex items-center gap-2">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.2c-.4.2-.6.6-.6 1.1V21.7c0 .5.2.9.6 1.1l11.1-10.8L3.6 1.2zm12.8 9.6L18.9 8.4 5.4 1l11 9.8zm0 2.4L16.4 13l-11 9.8L18.9 15.6l-2.5-2.4zm5-3.6c.7.4.7 1.4 0 1.8L19 12.4 16 9.4l5.4-2.2z"/></svg>
+        <a href="#download" class="btn-pill" style="background:rgba(255,255,255,.08); color:#fff;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.2L14.7 12 3.6 22.8c-.4-.2-.6-.6-.6-1.1V2.3c0-.5.2-.9.6-1.1zM16 13.4l3-3 2.4 1.4c.7.4.7 1.4 0 1.8L19 15z"/></svg>
           Google Play
         </a>
       </div>
-
-      <!-- Trust row -->
-      <div class="mt-12 flex flex-wrap items-center gap-8 text-sm text-white/50 reveal">
-        <div class="flex items-center gap-2">
-          <div class="flex -space-x-1">
-            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-turbo-500 to-turbo-700 border-2 border-ink-900"></span>
-            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 border-2 border-ink-900"></span>
-            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 border-2 border-ink-900"></span>
-            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 border-2 border-ink-900"></span>
-          </div>
-          <span><b class="text-white">+2.4k</b> usuarios en beta</span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.922-.755 1.688-1.54 1.118L10 14.347l-3.366 2.446c-.784.57-1.838-.196-1.539-1.118l1.287-3.957a1 1 0 00-.363-1.118L2.65 8.354c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
-          <span><b class="text-white">4.9</b> en pruebas de usuario</span>
-        </div>
-      </div>
     </div>
 
-    <!-- Hero visual: phones -->
-    <div class="lg:col-span-5 relative">
-      <div class="absolute -inset-10 glow-ring"></div>
-
-      <div class="relative perspective-1000">
-        <!-- Phone back -->
-        <div class="phone tilt absolute -right-4 top-10 w-48 md:w-56 aspect-[9/19.5] opacity-90 z-0"
-             style="transform: rotate(8deg) translateY(20px);">
-          <img src="assets/screen3.png" alt="Turbo listado de lugares" />
+    <!-- Hero phone -->
+    <div class="lg:col-span-5 flex justify-center lg:justify-end">
+      <div class="phone-shell w-[260px] md:w-[300px]" style="transform: rotate(-3deg);">
+        <div class="phone-screens">
+          <img src="assets/screen2.png" class="active" alt="Turbo Home"/>
         </div>
-        <!-- Phone front -->
-        <div class="phone tilt relative ml-6 md:ml-10 w-56 md:w-72 aspect-[9/19.5] z-10"
-             id="phone-main"
-             style="transform: rotate(-4deg);">
-          <img src="assets/screen2.png" alt="Turbo home" />
-        </div>
-
-        <!-- Floating cards -->
-        <div class="glass absolute -left-2 md:-left-12 top-8 rounded-2xl px-4 py-3 z-20 reveal">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-turbo-600 flex items-center justify-center">
-              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/></svg>
-            </div>
-            <div>
-              <div class="text-xs text-white/60">Cerca de ti</div>
-              <div class="text-sm font-semibold">La Habana Vieja</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass absolute -right-2 md:-right-8 bottom-16 rounded-2xl px-4 py-3 z-20 reveal">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-            </div>
-            <div>
-              <div class="text-xs text-white/60">Reserva</div>
-              <div class="text-sm font-semibold">Confirmada · 7:30 PM</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass absolute right-2 -top-2 rounded-2xl px-4 py-3 z-20 reveal">
-          <div class="flex items-center gap-2">
-            <span class="text-yellow-400">★</span><span class="text-sm font-semibold">4.9</span>
-            <span class="text-xs text-white/50">· Top Rated</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Marquee -->
-  <div class="relative mt-24 overflow-hidden border-y border-white/5 py-5 bg-white/[0.02]">
-    <div class="marquee whitespace-nowrap text-white/40 font-display font-semibold text-xl uppercase tracking-wider">
-      <span>· La Habana</span><span>· Varadero</span><span>· Viñales</span><span>· Trinidad</span>
-      <span>· Cienfuegos</span><span>· Santiago</span><span>· Camagüey</span><span>· Holguín</span>
-      <span>· La Habana</span><span>· Varadero</span><span>· Viñales</span><span>· Trinidad</span>
-      <span>· Cienfuegos</span><span>· Santiago</span><span>· Camagüey</span><span>· Holguín</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============== FEATURES ============== -->
-<section id="features" class="relative py-28">
-  <div class="blob blob-c -left-32 top-40"></div>
-  <div class="max-w-7xl mx-auto px-6 relative">
-    <div class="max-w-2xl reveal">
-      <div class="text-turbo-500 font-semibold text-sm tracking-widest uppercase">Features</div>
-      <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight">
-        Todo lo que Cuba ofrece, <span class="red-text">en una sola app.</span>
-      </h2>
-      <p class="text-white/60 mt-5 text-lg">
-        Búsqueda inteligente, mapas en vivo, reservas en segundos y un asistente IA que conoce cada rincón.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-16">
-      <!-- Card 1 -->
-      <div class="glass rounded-3xl p-7 reveal group">
-        <div class="w-12 h-12 rounded-2xl bg-turbo-600/15 flex items-center justify-center text-turbo-500 group-hover:scale-110 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        </div>
-        <h3 class="font-display font-bold text-2xl mt-5">Descubre</h3>
-        <p class="text-white/60 mt-2 text-sm leading-relaxed">Explora lugares por categoría, rating, distancia o "abierto ahora". Recomendaciones que aprenden de tus gustos.</p>
-      </div>
-      <!-- Card 2 -->
-      <div class="glass rounded-3xl p-7 reveal group">
-        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 flex items-center justify-center text-purple-400 group-hover:scale-110 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        </div>
-        <h3 class="font-display font-bold text-2xl mt-5">Reserva</h3>
-        <p class="text-white/60 mt-2 text-sm leading-relaxed">Reserva mesa, tour, casa o evento sin llamadas, sin filas. Confirmación instantánea.</p>
-      </div>
-      <!-- Card 3 -->
-      <div class="glass rounded-3xl p-7 reveal group">
-        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 flex items-center justify-center text-amber-400 group-hover:scale-110 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.922-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.176 0l-3.366 2.446c-.784.57-1.838-.196-1.539-1.118l1.287-3.957a1 1 0 00-.363-1.118L2.78 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
-        </div>
-        <h3 class="font-display font-bold text-2xl mt-5">Reseñas reales</h3>
-        <p class="text-white/60 mt-2 text-sm leading-relaxed">Opiniones verificadas con fotos, estrellas y comentarios — de cubanos y viajeros que ya estuvieron ahí.</p>
-      </div>
-      <!-- Card 4 -->
-      <div class="glass rounded-3xl p-7 reveal group">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        </div>
-        <h3 class="font-display font-bold text-2xl mt-5">Mapas en vivo</h3>
-        <p class="text-white/60 mt-2 text-sm leading-relaxed">Encuentra lo abierto ahora cerca de ti. Filtra por barrio, precio y disponibilidad en tiempo real.</p>
-      </div>
-      <!-- Card 5 -->
-      <div class="glass rounded-3xl p-7 reveal group relative overflow-hidden">
-        <span class="absolute top-5 right-5 text-[10px] font-bold tracking-widest uppercase text-turbo-500 bg-turbo-600/10 px-2 py-1 rounded-full">Próximo</span>
-        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 flex items-center justify-center text-blue-400 group-hover:scale-110 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-        </div>
-        <h3 class="font-display font-bold text-2xl mt-5">Asistente IA</h3>
-        <p class="text-white/60 mt-2 text-sm leading-relaxed">"¿Dónde como ropa vieja en Habana Vieja?" — un chat que entiende Cuba y te responde al instante.</p>
-      </div>
-      <!-- Card 6 -->
-      <div class="glass rounded-3xl p-7 reveal group">
-        <div class="w-12 h-12 rounded-2xl bg-pink-500/15 flex items-center justify-center text-pink-400 group-hover:scale-110 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-        </div>
-        <h3 class="font-display font-bold text-2xl mt-5">Notificaciones</h3>
-        <p class="text-white/60 mt-2 text-sm leading-relaxed">Alertas de reservas, nuevos eventos cerca y ofertas especiales — sin spam, solo lo que importa.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============== CATEGORIES ============== -->
-<section id="categories" class="relative py-28 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 reveal">
+<!-- ============== MARQUEE ============== -->
+<section class="border-y border-white/10 bg-ink-900 py-6 overflow-hidden">
+  <div class="marquee-track whitespace-nowrap font-display text-3xl text-white/30">
+    <span>La Habana ★</span><span>Varadero ★</span><span>Viñales ★</span><span>Trinidad ★</span>
+    <span>Cienfuegos ★</span><span>Santiago ★</span><span>Camagüey ★</span><span>Holguín ★</span>
+    <span>La Habana ★</span><span>Varadero ★</span><span>Viñales ★</span><span>Trinidad ★</span>
+    <span>Cienfuegos ★</span><span>Santiago ★</span><span>Camagüey ★</span><span>Holguín ★</span>
+  </div>
+</section>
+
+<!-- ============== PINNED SCROLL SECTION (Cash.app style) ============== -->
+<section id="discover" class="pin-section relative bg-block" style="height: 600vh; background:#0a0a0a;">
+  <div class="sticky top-0 h-screen flex items-center overflow-hidden">
+
+    <!-- Decorative side label -->
+    <div class="absolute left-6 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-3 z-30">
+      <span class="text-[10px] tracking-[0.3em] uppercase text-white/40 rotate-180" style="writing-mode:vertical-rl;">Una app · cuatro mundos</span>
+      <div class="flex flex-col gap-3 items-center mt-4">
+        <span class="progress-dot pin-dot" data-i="0"></span>
+        <span class="progress-dot pin-dot" data-i="1"></span>
+        <span class="progress-dot pin-dot" data-i="2"></span>
+        <span class="progress-dot pin-dot" data-i="3"></span>
+        <span class="progress-dot pin-dot" data-i="4"></span>
+        <span class="progress-dot pin-dot" data-i="5"></span>
+      </div>
+    </div>
+
+    <div class="relative w-full max-w-[1400px] mx-auto px-6 grid lg:grid-cols-12 gap-10 items-center">
+
+      <!-- Left: Panels that swap -->
+      <div class="lg:col-span-7 relative min-h-[520px] order-2 lg:order-1">
+
+        <div class="pin-panel" data-i="0">
+          <div>
+            <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">01 · Descubre</div>
+            <h2 class="font-display text-[clamp(60px,8vw,140px)] mt-4 leading-[0.85]">
+              Todo Cuba<br/>en tu bolsillo.
+            </h2>
+            <p class="text-white/60 text-lg max-w-md mt-6">
+              Lugares, eventos y experiencias curadas por gente local.
+              Filtra por barrio, horario, precio — encuentra lo tuyo en segundos.
+            </p>
+          </div>
+        </div>
+
+        <div class="pin-panel" data-i="1">
+          <div>
+            <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">02 · Categorías</div>
+            <h2 class="font-display text-[clamp(60px,8vw,140px)] mt-4 leading-[0.85]">
+              Bares. Playas.<br/>Spa. Cultura.
+            </h2>
+            <p class="text-white/60 text-lg max-w-md mt-6">
+              Doce categorías curadas — desde paladares destacados hasta bodegones de barrio.
+              Hay un Cuba para cada estado de ánimo.
+            </p>
+          </div>
+        </div>
+
+        <div class="pin-panel" data-i="2">
+          <div>
+            <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">03 · Reserva</div>
+            <h2 class="font-display text-[clamp(60px,8vw,140px)] mt-4 leading-[0.85]">
+              Tres toques.<br/>Mesa lista.
+            </h2>
+            <p class="text-white/60 text-lg max-w-md mt-6">
+              Sin llamadas, sin filas, sin sorpresas. Confirmación instantánea, ubicación
+              lista para Maps, recordatorio antes del plan.
+            </p>
+          </div>
+        </div>
+
+        <div class="pin-panel" data-i="3">
+          <div>
+            <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">04 · Detalles que importan</div>
+            <h2 class="font-display text-[clamp(60px,8vw,140px)] mt-4 leading-[0.85]">
+              Fotos, reseñas,<br/>horarios. Reales.
+            </h2>
+            <p class="text-white/60 text-lg max-w-md mt-6">
+              Cada lugar verificado por equipo local. Reseñas con foto.
+              "Abierto ahora" actualizado en tiempo real. Sin fakes.
+            </p>
+          </div>
+        </div>
+
+        <div class="pin-panel" data-i="4">
+          <div>
+            <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">05 · Tus favoritos</div>
+            <h2 class="font-display text-[clamp(60px,8vw,140px)] mt-4 leading-[0.85]">
+              Guarda. Vuelve.<br/>Comparte.
+            </h2>
+            <p class="text-white/60 text-lg max-w-md mt-6">
+              Tu colección personal de lugares e historias.
+              Sincronizada en todos tus dispositivos, lista para mostrar a quien sea.
+            </p>
+          </div>
+        </div>
+
+        <div class="pin-panel" data-i="5">
+          <div>
+            <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">06 · Personalizado para ti</div>
+            <h2 class="font-display text-[clamp(60px,8vw,140px)] mt-4 leading-[0.85]">
+              Cuba<br/>te conoce.
+            </h2>
+            <p class="text-white/60 text-lg max-w-md mt-6">
+              Buenas tardes, David. Tus eventos. Tus ofertas. Tu mapa.
+              Recomendaciones que aprenden de ti — sin vender tus datos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Phone (stays put) -->
+      <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+        <div class="phone-shell w-[270px] md:w-[320px]">
+          <div class="phone-screens">
+            <img src="assets/screen2.png" class="pin-screen active" data-i="0" alt=""/>
+            <img src="assets/screen_categorias.png" class="pin-screen" data-i="1" alt=""/>
+            <img src="assets/screen3.png" class="pin-screen" data-i="2" alt=""/>
+            <img src="assets/screen5.png" class="pin-screen" data-i="3" alt=""/>
+            <img src="assets/screen_favoritos.png" class="pin-screen" data-i="4" alt=""/>
+            <img src="assets/screen_welcome.png" class="pin-screen" data-i="5" alt=""/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== STATS STRIP (Cash.app big-numbers vibe) ============== -->
+<section class="relative bg-turbo-600 py-24 md:py-32 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6">
+    <div class="font-display text-[clamp(60px,12vw,200px)] leading-[0.85] text-white">
+      <div>Una red</div>
+      <div class="num-outline" style="-webkit-text-stroke-color: rgba(255,255,255,.35);">que crece</div>
+      <div>cada día.</div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10 mt-16 border-t border-white/20 pt-10">
       <div>
-        <div class="text-turbo-500 font-semibold text-sm tracking-widest uppercase">Categorías</div>
-        <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight max-w-2xl">
-          Casas, paladares, tours, eventos.
+        <div class="font-display text-6xl md:text-7xl"><span data-counter="2400">0</span>+</div>
+        <div class="text-xs uppercase tracking-widest mt-3 text-white/70">Usuarios beta</div>
+      </div>
+      <div>
+        <div class="font-display text-6xl md:text-7xl"><span data-counter="850">0</span>+</div>
+        <div class="text-xs uppercase tracking-widest mt-3 text-white/70">Lugares activos</div>
+      </div>
+      <div>
+        <div class="font-display text-6xl md:text-7xl"><span data-counter="16">0</span></div>
+        <div class="text-xs uppercase tracking-widest mt-3 text-white/70">Provincias</div>
+      </div>
+      <div>
+        <div class="font-display text-6xl md:text-7xl">4.9<span class="text-3xl">★</span></div>
+        <div class="text-xs uppercase tracking-widest mt-3 text-white/70">Beta rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CATEGORIES BENTO ============== -->
+<section id="categories" class="relative py-24 md:py-32 bg-ink-950">
+  <div class="max-w-[1400px] mx-auto px-6">
+    <div class="flex items-end justify-between flex-wrap gap-6 mb-12">
+      <div>
+        <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">Categorías</div>
+        <h2 class="font-display text-[clamp(48px,7vw,110px)] mt-3 leading-[0.85]">
+          Cuatro pilares.<br/>Una sola app.
         </h2>
       </div>
-      <p class="text-white/60 max-w-md text-lg">Cuatro pilares que cubren cómo se vive Cuba — y todos curados por gente local.</p>
+      <p class="text-white/55 max-w-sm">Todo lo que necesitas para vivir Cuba como un local — o como un turista que sabe.</p>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- Casa -->
-      <a href="#" class="group relative overflow-hidden rounded-3xl aspect-[3/4] glass reveal">
-        <div class="absolute inset-0 bg-gradient-to-br from-turbo-600/40 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1591030535537-23bf86dbb6f8?w=800&q=80')] bg-cover bg-center opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent"></div>
-        <div class="relative h-full flex flex-col justify-end p-6">
-          <div class="text-xs text-white/60 font-medium tracking-wider uppercase">01 · Hospedaje</div>
-          <h3 class="font-display font-bold text-3xl mt-1">Casas</h3>
-          <p class="text-sm text-white/70 mt-2">Particulares, hoteles boutique y alquileres con familias cubanas.</p>
-          <div class="mt-4 flex items-center gap-2 text-sm font-medium group-hover:text-turbo-400 transition">
-            Explorar <span>→</span>
+    <!-- Bento -->
+    <div class="grid grid-cols-12 grid-rows-2 gap-4 h-[640px]">
+      <a href="#" class="bento group col-span-12 md:col-span-7 row-span-2 relative overflow-hidden rounded-3xl">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+             style="background-image:url('https://images.unsplash.com/photo-1591030535537-23bf86dbb6f8?w=1200&q=80');"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(180deg,transparent 30%,rgba(10,10,10,.95) 100%);"></div>
+        <div class="absolute top-6 left-6 right-6 flex justify-between items-start">
+          <span class="text-[10px] font-bold tracking-[0.3em] uppercase bg-turbo-600 px-3 py-1.5 rounded-full">01</span>
+          <span class="text-xs tracking-widest uppercase text-white/70">Hospedaje</span>
+        </div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <h3 class="font-display text-6xl md:text-8xl">Casas</h3>
+          <p class="text-white/75 mt-3 max-w-md">Particulares, hoteles boutique, alquileres con familias cubanas. Reseñas verificadas.</p>
+        </div>
+      </a>
+
+      <a href="#" class="bento group col-span-12 md:col-span-5 row-span-1 relative overflow-hidden rounded-3xl">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+             style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000&q=80');"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(180deg,transparent 20%,rgba(10,10,10,.9) 100%);"></div>
+        <div class="absolute inset-0 p-6 flex flex-col justify-between">
+          <div class="flex justify-between items-start">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase bg-turbo-600 px-3 py-1.5 rounded-full">02</span>
+            <span class="text-xs tracking-widest uppercase text-white/70">Gastronomía</span>
+          </div>
+          <h3 class="font-display text-5xl md:text-6xl">Paladares</h3>
+        </div>
+      </a>
+
+      <a href="#" class="bento group col-span-6 md:col-span-3 row-span-1 relative overflow-hidden rounded-3xl">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+             style="background-image:url('https://images.unsplash.com/photo-1572956638023-39db83cfa31c?w=900&q=80');"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(180deg,transparent 10%,rgba(10,10,10,.9) 100%);"></div>
+        <div class="absolute inset-0 p-5 flex flex-col justify-between">
+          <span class="text-[10px] font-bold tracking-[0.3em] uppercase bg-turbo-600 px-2.5 py-1 rounded-full self-start">03</span>
+          <h3 class="font-display text-4xl md:text-5xl">Tours</h3>
+        </div>
+      </a>
+
+      <a href="#" class="bento group col-span-6 md:col-span-2 row-span-1 relative overflow-hidden rounded-3xl bg-turbo-600">
+        <div class="absolute inset-0 p-5 flex flex-col justify-between">
+          <span class="text-[10px] font-bold tracking-[0.3em] uppercase bg-white text-turbo-600 px-2.5 py-1 rounded-full self-start">04</span>
+          <h3 class="font-display text-4xl md:text-5xl">Eventos</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== GROWTH CHART (cream block) ============== -->
+<section class="relative py-24 md:py-32 bg-cream text-ink-950">
+  <div class="max-w-[1400px] mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-600">Plataforma</div>
+      <h2 class="font-display text-[clamp(48px,7vw,110px)] mt-3 leading-[0.85]">
+        Tracción real.<br/>Crecimiento real.
+      </h2>
+      <p class="text-ink-900/65 text-lg max-w-md mt-6">
+        Construido sobre Flutter + Supabase. Diseñado para escalar isla-wide.
+        Beta abierta desde octubre — y ya estamos en 16 provincias.
+      </p>
+      <div class="mt-10 inline-flex p-1 rounded-full bg-ink-950/5 border border-ink-950/10" id="chart-toggle">
+        <button data-range="6" class="px-5 py-2 text-sm font-semibold rounded-full bg-turbo-600 text-white">6 meses</button>
+        <button data-range="12" class="px-5 py-2 text-sm font-semibold rounded-full text-ink-950/60 hover:text-ink-950 transition">12 meses</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl p-8 shadow-2xl shadow-turbo-600/10">
+      <div class="flex justify-between mb-6">
+        <div>
+          <div class="text-xs uppercase tracking-widest text-ink-950/50">Crecimiento</div>
+          <div class="font-display text-5xl mt-1">+312% <span class="text-base font-sans font-normal text-ink-950/40 align-middle">YoY</span></div>
+        </div>
+        <div class="flex gap-4 text-xs">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-turbo-600"></span>Lugares</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-ink-950"></span>Reservas</span>
+        </div>
+      </div>
+      <div class="h-80"><canvas id="growth-chart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOR BUSINESS ============== -->
+<section id="business" class="relative bg-ink-950 py-24 md:py-32 overflow-hidden">
+  <div class="absolute top-0 -right-32 w-[500px] h-[500px] rounded-full pointer-events-none" style="background:radial-gradient(circle,#ff003d 0%,transparent 60%); opacity:.25; filter:blur(80px);"></div>
+
+  <div class="max-w-[1400px] mx-auto px-6 relative">
+    <div class="grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-7">
+        <div class="text-xs font-bold tracking-[0.25em] uppercase text-turbo-500">Para Negocios</div>
+        <h2 class="font-display text-[clamp(60px,9vw,160px)] mt-4 leading-[0.85]">
+          Tu negocio.<br/><span class="text-turbo-600">Todo Cuba.</span>
+        </h2>
+        <p class="text-white/65 text-lg md:text-xl max-w-xl mt-6">
+          Casa, paladar, tour u organizador de eventos — únete a Turbo y empieza a recibir
+          reservas de cubanos y viajeros. Sin comisiones en el MVP.
+        </p>
+
+        <!-- Benefits row -->
+        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-6 mt-12 max-w-2xl">
+          <div class="flex gap-3">
+            <div class="text-turbo-500 font-display text-2xl">01</div>
+            <div>
+              <div class="font-semibold">Más reservas</div>
+              <div class="text-sm text-white/55 mt-1">Visibilidad en feed, búsqueda y categorías top.</div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="text-turbo-500 font-display text-2xl">02</div>
+            <div>
+              <div class="font-semibold">Dashboard en vivo</div>
+              <div class="text-sm text-white/55 mt-1">Reservas, ingresos, tráfico — todo en un lugar.</div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="text-turbo-500 font-display text-2xl">03</div>
+            <div>
+              <div class="font-semibold">Clientes verificados</div>
+              <div class="text-sm text-white/55 mt-1">Reseñas reales con foto y perfil completo.</div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="text-turbo-500 font-display text-2xl">04</div>
+            <div>
+              <div class="font-semibold">Onboarding en 24h</div>
+              <div class="text-sm text-white/55 mt-1">Equipo local te ayuda a montar el perfil.</div>
+            </div>
           </div>
         </div>
-      </a>
-      <!-- Paladares -->
-      <a href="#" class="group relative overflow-hidden rounded-3xl aspect-[3/4] glass reveal">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80')] bg-cover bg-center opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent"></div>
-        <div class="relative h-full flex flex-col justify-end p-6">
-          <div class="text-xs text-white/60 font-medium tracking-wider uppercase">02 · Gastronomía</div>
-          <h3 class="font-display font-bold text-3xl mt-1">Paladares</h3>
-          <p class="text-sm text-white/70 mt-2">Lo mejor de la cocina cubana — desde lo clásico hasta lo de autor.</p>
-          <div class="mt-4 flex items-center gap-2 text-sm font-medium group-hover:text-turbo-400 transition">Explorar <span>→</span></div>
-        </div>
-      </a>
-      <!-- Tours -->
-      <a href="#" class="group relative overflow-hidden rounded-3xl aspect-[3/4] glass reveal">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1572956638023-39db83cfa31c?w=800&q=80')] bg-cover bg-center opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent"></div>
-        <div class="relative h-full flex flex-col justify-end p-6">
-          <div class="text-xs text-white/60 font-medium tracking-wider uppercase">03 · Experiencias</div>
-          <h3 class="font-display font-bold text-3xl mt-1">Tours</h3>
-          <p class="text-sm text-white/70 mt-2">Habana en clásico, Viñales en bici, salseo, snorkel — guías locales.</p>
-          <div class="mt-4 flex items-center gap-2 text-sm font-medium group-hover:text-turbo-400 transition">Explorar <span>→</span></div>
-        </div>
-      </a>
-      <!-- Eventos -->
-      <a href="#" class="group relative overflow-hidden rounded-3xl aspect-[3/4] glass reveal">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80')] bg-cover bg-center opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent"></div>
-        <div class="relative h-full flex flex-col justify-end p-6">
-          <div class="text-xs text-white/60 font-medium tracking-wider uppercase">04 · Vida nocturna</div>
-          <h3 class="font-display font-bold text-3xl mt-1">Eventos</h3>
-          <p class="text-sm text-white/70 mt-2">Conciertos, fiestas, festivales — música en vivo cada noche.</p>
-          <div class="mt-4 flex items-center gap-2 text-sm font-medium group-hover:text-turbo-400 transition">Explorar <span>→</span></div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
 
-<!-- ============== STATS + CHART ============== -->
-<section id="stats" class="relative py-28">
-  <div class="blob blob-a -right-32 top-32"></div>
-  <div class="max-w-7xl mx-auto px-6 relative grid lg:grid-cols-2 gap-16 items-center">
-    <div class="reveal">
-      <div class="text-turbo-500 font-semibold text-sm tracking-widest uppercase">La plataforma</div>
-      <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight">
-        Una red que <span class="red-text">crece cada semana.</span>
-      </h2>
-      <p class="text-white/60 mt-5 text-lg max-w-lg">
-        Construido sobre Flutter, Supabase y un backend hecho en Cuba. Diseñado para escalar isla-wide.
-      </p>
-
-      <div class="grid grid-cols-3 gap-4 mt-10">
-        <div class="glass rounded-2xl p-5">
-          <div class="font-display font-bold text-4xl"><span data-counter="2400">0</span>+</div>
-          <div class="text-xs text-white/50 mt-1 uppercase tracking-wider">Usuarios beta</div>
-        </div>
-        <div class="glass rounded-2xl p-5">
-          <div class="font-display font-bold text-4xl"><span data-counter="850">0</span>+</div>
-          <div class="text-xs text-white/50 mt-1 uppercase tracking-wider">Lugares</div>
-        </div>
-        <div class="glass rounded-2xl p-5">
-          <div class="font-display font-bold text-4xl"><span data-counter="16">0</span></div>
-          <div class="text-xs text-white/50 mt-1 uppercase tracking-wider">Provincias</div>
+        <!-- Pricing strip -->
+        <div class="grid sm:grid-cols-3 gap-3 mt-12 max-w-2xl">
+          <div class="border border-white/10 rounded-2xl p-5">
+            <div class="text-xs uppercase tracking-widest text-white/50">Starter</div>
+            <div class="font-display text-4xl mt-2">Gratis</div>
+            <div class="text-xs text-white/45 mt-1">Perfil + reservas</div>
+          </div>
+          <div class="rounded-2xl p-5 relative" style="background:linear-gradient(160deg,rgba(255,0,61,.2),rgba(255,0,61,.04)); border:1px solid rgba(255,0,61,.5);">
+            <span class="absolute -top-2 right-4 text-[9px] font-bold tracking-widest uppercase bg-turbo-600 px-2 py-0.5 rounded-full">Popular</span>
+            <div class="text-xs uppercase tracking-widest text-turbo-400">Pro</div>
+            <div class="font-display text-4xl mt-2">$9<span class="text-base font-sans text-white/50">/mes</span></div>
+            <div class="text-xs text-white/55 mt-1">Destacado + analytics</div>
+          </div>
+          <div class="border border-white/10 rounded-2xl p-5">
+            <div class="text-xs uppercase tracking-widest text-white/50">Brand</div>
+            <div class="font-display text-4xl mt-2">Custom</div>
+            <div class="text-xs text-white/45 mt-1">Cadenas + API</div>
+          </div>
         </div>
       </div>
 
-      <!-- Toggle pills -->
-      <div class="mt-8 inline-flex p-1 rounded-full glass" id="chart-toggle">
-        <button data-range="6" class="px-4 py-2 text-sm font-medium rounded-full bg-turbo-600 text-white">6 meses</button>
-        <button data-range="12" class="px-4 py-2 text-sm font-medium rounded-full text-white/60 hover:text-white transition">12 meses</button>
-      </div>
-    </div>
-
-    <!-- Chart card -->
-    <div class="glass rounded-3xl p-6 md:p-8 reveal">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <div class="text-xs text-white/50 uppercase tracking-wider">Crecimiento de la red</div>
-          <div class="font-display font-bold text-3xl mt-1">+312<span class="text-turbo-500">%</span> <span class="text-base text-white/40 font-normal">YoY</span></div>
+      <!-- Right column: dashboard mock + form -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-3xl p-6 border border-white/10 bg-white/[0.02]">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-turbo-600 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 100 100"><path d="M22 70 L48 30 L88 30 L72 56 L66 56 L58 70 Z" fill="white"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">La Bodeguita del Medio</div>
+                <div class="text-xs text-white/50">Habana Vieja · Verificado</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold tracking-widest uppercase bg-emerald-500/15 text-emerald-400 px-2 py-1 rounded-full">Live</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-5">
+            <div class="bg-white/[0.03] rounded-xl p-3">
+              <div class="text-[10px] uppercase tracking-wider text-white/50">Reservas</div>
+              <div class="font-display text-3xl mt-1">42</div>
+              <div class="text-[10px] text-emerald-400">↑ 18%</div>
+            </div>
+            <div class="bg-white/[0.03] rounded-xl p-3">
+              <div class="text-[10px] uppercase tracking-wider text-white/50">Vistas</div>
+              <div class="font-display text-3xl mt-1">1.2k</div>
+              <div class="text-[10px] text-emerald-400">↑ 9%</div>
+            </div>
+            <div class="bg-white/[0.03] rounded-xl p-3">
+              <div class="text-[10px] uppercase tracking-wider text-white/50">Rating</div>
+              <div class="font-display text-3xl mt-1">4.7</div>
+              <div class="text-[10px] text-white/40">312 reseñas</div>
+            </div>
+          </div>
+          <div class="mt-4 h-28"><canvas id="biz-chart"></canvas></div>
         </div>
-        <div class="flex items-center gap-4 text-xs">
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-turbo-600"></span>Lugares</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>Reservas</span>
-        </div>
-      </div>
-      <div class="h-72">
-        <canvas id="growth-chart"></canvas>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============== FLOW / HOW IT WORKS ============== -->
-<section id="flow" class="relative py-28">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="max-w-2xl reveal">
-      <div class="text-turbo-500 font-semibold text-sm tracking-widest uppercase">Cómo funciona</div>
-      <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight">
-        De idea a reserva en <span class="red-text">3 toques.</span>
-      </h2>
-    </div>
-
-    <div class="grid lg:grid-cols-3 gap-6 mt-16 relative">
-      <!-- connecting line -->
-      <div class="hidden lg:block absolute top-12 left-[14%] right-[14%] h-px bg-gradient-to-r from-transparent via-turbo-600/50 to-transparent"></div>
-
-      <div class="reveal relative">
-        <div class="w-24 h-24 rounded-3xl glass flex items-center justify-center mb-6 relative">
-          <span class="font-display font-bold text-4xl red-text">01</span>
-        </div>
-        <h3 class="font-display font-bold text-2xl">Descubre</h3>
-        <p class="text-white/60 mt-2 leading-relaxed">Busca por categoría, ciudad, o deja que el feed personalizado te sorprenda con lo que está pasando hoy.</p>
-      </div>
-      <div class="reveal relative">
-        <div class="w-24 h-24 rounded-3xl glass flex items-center justify-center mb-6">
-          <span class="font-display font-bold text-4xl red-text">02</span>
-        </div>
-        <h3 class="font-display font-bold text-2xl">Elige</h3>
-        <p class="text-white/60 mt-2 leading-relaxed">Mira fotos, reseñas, horarios y disponibilidad — todo en una tarjeta. Sin tabs, sin saltos.</p>
-      </div>
-      <div class="reveal relative">
-        <div class="w-24 h-24 rounded-3xl glass flex items-center justify-center mb-6">
-          <span class="font-display font-bold text-4xl red-text">03</span>
-        </div>
-        <h3 class="font-display font-bold text-2xl">Reserva</h3>
-        <p class="text-white/60 mt-2 leading-relaxed">Confirmación al instante. Tu plan queda en "Mis reservas" con recordatorio y dirección lista para Maps.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============== SCREENSHOTS GALLERY ============== -->
-<section class="relative py-28 overflow-hidden">
-  <div class="blob blob-b left-10 top-32"></div>
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center max-w-2xl mx-auto reveal">
-      <div class="text-turbo-500 font-semibold text-sm tracking-widest uppercase">Diseñado al detalle</div>
-      <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight">Una interfaz que da gusto usar.</h2>
-    </div>
-
-    <div class="mt-20 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
-      <div class="phone w-52 md:w-64 aspect-[9/19.5] tilt" style="transform: rotate(-8deg) translateY(20px);">
-        <img src="assets/screen2.png" alt="Home" />
-      </div>
-      <div class="phone w-56 md:w-72 aspect-[9/19.5] tilt z-10" style="transform: rotate(0deg);">
-        <img src="assets/screen3.png" alt="Lugares" />
-      </div>
-      <div class="phone w-52 md:w-64 aspect-[9/19.5] tilt" style="transform: rotate(8deg) translateY(20px);">
-        <img src="assets/screen5.png" alt="Detalle" />
+        <form id="business-form" class="rounded-3xl p-6 border border-white/10 bg-white/[0.02]" onsubmit="event.preventDefault(); const b=this.querySelector('button[type=submit]'); b.textContent='✓ Solicitud enviada'; b.disabled=true; b.style.background='#10b981';">
+          <div class="font-semibold mb-4">Solicita acceso →</div>
+          <div class="grid grid-cols-2 gap-3">
+            <input required type="text" placeholder="Tu nombre" class="field col-span-2 sm:col-span-1" />
+            <input required type="email" placeholder="Email" class="field col-span-2 sm:col-span-1" />
+            <input required type="text" placeholder="Nombre del negocio" class="field col-span-2" />
+            <select required class="field col-span-2 sm:col-span-1 appearance-none">
+              <option class="bg-ink-800">Categoría</option>
+              <option class="bg-ink-800">Casa / Hospedaje</option>
+              <option class="bg-ink-800">Paladar / Restaurante</option>
+              <option class="bg-ink-800">Tour / Experiencia</option>
+              <option class="bg-ink-800">Eventos</option>
+            </select>
+            <input required type="text" placeholder="Ciudad" class="field col-span-2 sm:col-span-1" />
+          </div>
+          <button type="submit" class="btn-pill w-full justify-center mt-4 py-3.5" style="background:#ff003d; color:#fff;">Solicitar acceso</button>
+          <p class="text-[11px] text-white/40 mt-3 text-center">Sin tarjeta. Te contactamos en menos de 24h.</p>
+        </form>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============== TESTIMONIALS ============== -->
-<section class="relative py-28">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="max-w-2xl reveal">
-      <div class="text-turbo-500 font-semibold text-sm tracking-widest uppercase">Lo que dicen</div>
-      <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight">De usuarios que ya están dentro.</h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-5 mt-16">
-      <div class="glass rounded-3xl p-7 reveal">
-        <div class="flex text-yellow-400 mb-4">★★★★★</div>
-        <p class="text-white/80 leading-relaxed">"Finalmente una app que entiende cómo se planifica un fin de semana en La Habana. Reservé un paladar en 10 segundos."</p>
-        <div class="mt-6 flex items-center gap-3">
+<section class="relative bg-ink-900 py-24 md:py-32 border-y border-white/5">
+  <div class="max-w-[1400px] mx-auto px-6">
+    <h2 class="font-display text-[clamp(48px,7vw,110px)] leading-[0.85] mb-16">
+      La gente<br/>ya está dentro.
+    </h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="border border-white/10 rounded-3xl p-7 bg-white/[0.02]">
+        <div class="text-yellow-400 text-lg mb-4">★★★★★</div>
+        <p class="text-white/80 text-lg leading-snug">"Finalmente una app que entiende cómo se planifica un fin de semana en La Habana. Reservé un paladar en 10 segundos."</p>
+        <div class="mt-8 flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-turbo-500 to-turbo-700"></div>
           <div>
             <div class="font-semibold text-sm">Laura M.</div>
@@ -583,10 +590,10 @@
           </div>
         </div>
       </div>
-      <div class="glass rounded-3xl p-7 reveal">
-        <div class="flex text-yellow-400 mb-4">★★★★★</div>
-        <p class="text-white/80 leading-relaxed">"Viajé a Cuba por primera vez y Turbo fue mi mapa, mi guía y mi sistema de reservas. Sin fricción."</p>
-        <div class="mt-6 flex items-center gap-3">
+      <div class="border border-white/10 rounded-3xl p-7 bg-white/[0.02]">
+        <div class="text-yellow-400 text-lg mb-4">★★★★★</div>
+        <p class="text-white/80 text-lg leading-snug">"Viajé a Cuba por primera vez y Turbo fue mi mapa, mi guía y mi sistema de reservas. Sin fricción."</p>
+        <div class="mt-8 flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500"></div>
           <div>
             <div class="font-semibold text-sm">Andrés P.</div>
@@ -594,10 +601,10 @@
           </div>
         </div>
       </div>
-      <div class="glass rounded-3xl p-7 reveal">
-        <div class="flex text-yellow-400 mb-4">★★★★★</div>
-        <p class="text-white/80 leading-relaxed">"Soy dueña de un paladar y desde que entré a Turbo mis reservas online se duplicaron. Es el Yelp que faltaba."</p>
-        <div class="mt-6 flex items-center gap-3">
+      <div class="border border-white/10 rounded-3xl p-7 bg-white/[0.02]">
+        <div class="text-yellow-400 text-lg mb-4">★★★★★</div>
+        <p class="text-white/80 text-lg leading-snug">"Soy dueña de un paladar y desde que entré a Turbo mis reservas online se duplicaron. Es el Yelp que faltaba."</p>
+        <div class="mt-8 flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-600"></div>
           <div>
             <div class="font-semibold text-sm">Yanet C.</div>
@@ -609,297 +616,89 @@
   </div>
 </section>
 
-<!-- ============== FOR BUSINESS ============== -->
-<section id="business" class="relative py-28 overflow-hidden">
-  <div class="blob blob-a -left-40 top-20"></div>
-  <div class="blob blob-b -right-40 bottom-20"></div>
-
-  <div class="max-w-7xl mx-auto px-6 relative">
-    <div class="grid lg:grid-cols-12 gap-12 items-center">
-      <!-- Left: copy -->
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-medium text-white/80 reveal">
-          <span class="w-2 h-2 rounded-full bg-turbo-500"></span>
-          Para negocios
-        </div>
-        <h2 class="font-display font-bold text-4xl md:text-6xl lg:text-7xl mt-5 tracking-tight reveal">
-          Lleva tu negocio<br/> a <span class="red-text">todo el mapa de Cuba.</span>
-        </h2>
-        <p class="text-white/65 mt-6 text-lg max-w-xl leading-relaxed reveal">
-          ¿Tienes una casa, paladar, tour o eres organizador de eventos? Súmate a Turbo y empieza
-          a recibir reservas de cubanos y viajeros — sin comisiones en el MVP, con un dashboard hecho para ti.
-        </p>
-
-        <!-- Benefits list -->
-        <div class="mt-10 grid sm:grid-cols-2 gap-4 reveal">
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-turbo-600/15 text-turbo-500 flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold">Más reservas</div>
-              <div class="text-sm text-white/55">Visibilidad en feed, búsqueda y categorías top.</div>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2a4 4 0 00-4-4H3m18 6v-2a4 4 0 00-4-4h-2M7 7a4 4 0 108 0 4 4 0 00-8 0zm10 4a3 3 0 100-6 3 3 0 000 6z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold">Clientes reales</div>
-              <div class="text-sm text-white/55">Reseñas verificadas y perfil con foto y datos.</div>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold">Dashboard en vivo</div>
-              <div class="text-sm text-white/55">Reservas, ingresos, tráfico — todo en un solo lugar.</div>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold">Onboarding en 24h</div>
-              <div class="text-sm text-white/55">Un equipo local te ayuda a montar el perfil.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pricing pills -->
-        <div class="mt-12 grid sm:grid-cols-3 gap-4 reveal">
-          <div class="glass rounded-2xl p-5">
-            <div class="text-xs text-white/50 uppercase tracking-wider">Starter</div>
-            <div class="font-display font-bold text-3xl mt-2">Gratis</div>
-            <div class="text-xs text-white/50 mt-1">Perfil + reservas</div>
-          </div>
-          <div class="rounded-2xl p-5 relative" style="background: linear-gradient(160deg, rgba(255,0,51,.18), rgba(255,0,51,.04)); border:1px solid rgba(255,0,51,.4);">
-            <span class="absolute -top-2 right-4 text-[10px] font-bold tracking-widest uppercase bg-turbo-600 text-white px-2 py-0.5 rounded-full">Popular</span>
-            <div class="text-xs text-turbo-300 uppercase tracking-wider">Pro</div>
-            <div class="font-display font-bold text-3xl mt-2">$9<span class="text-base text-white/40 font-normal">/mes</span></div>
-            <div class="text-xs text-white/60 mt-1">Destacado + analytics</div>
-          </div>
-          <div class="glass rounded-2xl p-5">
-            <div class="text-xs text-white/50 uppercase tracking-wider">Brand</div>
-            <div class="font-display font-bold text-3xl mt-2">Custom</div>
-            <div class="text-xs text-white/50 mt-1">Cadenas + API</div>
-          </div>
-        </div>
-
-        <div class="mt-10 flex flex-wrap gap-4 reveal">
-          <a href="#business-form" class="btn-primary px-7 py-4 rounded-full font-semibold inline-flex items-center gap-2">
-            Registrar mi negocio
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-          <a href="mailto:negocios@turbo.cu" class="btn-ghost px-7 py-4 rounded-full font-semibold">Hablar con ventas</a>
-        </div>
-      </div>
-
-      <!-- Right: dashboard mockup card + form -->
-      <div class="lg:col-span-5">
-        <!-- Mock dashboard card -->
-        <div class="glass rounded-3xl p-6 reveal" id="biz-dashboard">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-turbo-600 flex items-center justify-center">
-                <svg class="w-5 h-5 text-white" viewBox="0 0 100 100" fill="none">
-                  <path d="M22 70 L48 30 L88 30 L72 56 L66 56 L58 70 Z" fill="white"/>
-                </svg>
-              </div>
-              <div>
-                <div class="font-semibold text-sm">La Bodeguita del Medio</div>
-                <div class="text-xs text-white/50">Habana Vieja · Verificado</div>
-              </div>
-            </div>
-            <span class="text-[10px] font-bold tracking-widest uppercase bg-emerald-500/15 text-emerald-400 px-2 py-1 rounded-full">Live</span>
-          </div>
-
-          <!-- Mini stats -->
-          <div class="grid grid-cols-3 gap-2 mt-5">
-            <div class="bg-white/[0.03] rounded-xl p-3">
-              <div class="text-xs text-white/50">Reservas hoy</div>
-              <div class="font-display font-bold text-xl mt-1">42</div>
-              <div class="text-[10px] text-emerald-400 mt-0.5">↑ 18%</div>
-            </div>
-            <div class="bg-white/[0.03] rounded-xl p-3">
-              <div class="text-xs text-white/50">Vistas</div>
-              <div class="font-display font-bold text-xl mt-1">1.2k</div>
-              <div class="text-[10px] text-emerald-400 mt-0.5">↑ 9%</div>
-            </div>
-            <div class="bg-white/[0.03] rounded-xl p-3">
-              <div class="text-xs text-white/50">Rating</div>
-              <div class="font-display font-bold text-xl mt-1 flex items-center gap-1">4.7<span class="text-yellow-400 text-base">★</span></div>
-              <div class="text-[10px] text-white/40 mt-0.5">312 reseñas</div>
-            </div>
-          </div>
-
-          <!-- Mini chart -->
-          <div class="mt-5 h-32">
-            <canvas id="biz-chart"></canvas>
-          </div>
-
-          <!-- Recent reservation -->
-          <div class="mt-5 space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-white/40 uppercase tracking-wider font-semibold">Próximas reservas</span>
-              <a href="#" class="text-turbo-400 hover:underline">Ver todas</a>
-            </div>
-            <div class="flex items-center gap-3 bg-white/[0.03] rounded-xl p-3">
-              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-turbo-500 to-turbo-700 flex items-center justify-center text-xs font-bold">M</div>
-              <div class="flex-1 min-w-0">
-                <div class="text-sm font-medium truncate">Mariana R. · Mesa para 4</div>
-                <div class="text-xs text-white/50">Hoy 8:30 PM</div>
-              </div>
-              <span class="text-[10px] bg-emerald-500/15 text-emerald-400 px-2 py-1 rounded-full">Confirmada</span>
-            </div>
-            <div class="flex items-center gap-3 bg-white/[0.03] rounded-xl p-3">
-              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-xs font-bold">J</div>
-              <div class="flex-1 min-w-0">
-                <div class="text-sm font-medium truncate">Jorge L. · Mesa para 2</div>
-                <div class="text-xs text-white/50">Mañana 7:00 PM</div>
-              </div>
-              <span class="text-[10px] bg-amber-500/15 text-amber-400 px-2 py-1 rounded-full">Pendiente</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lead form -->
-        <form id="business-form" class="glass rounded-3xl p-6 mt-5 reveal" onsubmit="event.preventDefault(); this.querySelector('button[type=submit]').innerHTML='✓ Solicitud enviada'; this.querySelector('button[type=submit]').disabled=true;">
-          <div class="text-sm font-semibold mb-4">Empieza en 24h →</div>
-          <div class="grid grid-cols-2 gap-3">
-            <input required type="text" placeholder="Tu nombre" class="col-span-2 sm:col-span-1 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:border-turbo-500 transition" />
-            <input required type="email" placeholder="Email" class="col-span-2 sm:col-span-1 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:border-turbo-500 transition" />
-            <input required type="text" placeholder="Nombre del negocio" class="col-span-2 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:border-turbo-500 transition" />
-            <select required class="col-span-2 sm:col-span-1 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white/80 focus:outline-none focus:border-turbo-500 transition">
-              <option class="bg-ink-800">Categoría</option>
-              <option class="bg-ink-800">Casa / Hospedaje</option>
-              <option class="bg-ink-800">Paladar / Restaurante</option>
-              <option class="bg-ink-800">Tour / Experiencia</option>
-              <option class="bg-ink-800">Eventos</option>
-            </select>
-            <input required type="text" placeholder="Ciudad" class="col-span-2 sm:col-span-1 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:border-turbo-500 transition" />
-          </div>
-          <button type="submit" class="btn-primary w-full mt-4 py-3.5 rounded-xl font-semibold text-sm">
-            Solicitar acceso
-          </button>
-          <p class="text-[11px] text-white/40 mt-3 text-center">Sin tarjeta. Sin compromiso. Te contactamos en menos de 24h.</p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============== FAQ ============== -->
-<section id="faq" class="relative py-28">
-  <div class="max-w-4xl mx-auto px-6">
-    <div class="text-center reveal">
-      <div class="text-turbo-500 font-semibold text-sm tracking-widest uppercase">FAQ</div>
-      <h2 class="font-display font-bold text-4xl md:text-6xl mt-3 tracking-tight">Preguntas frecuentes.</h2>
-    </div>
-
-    <div class="mt-14 space-y-3" id="faq-list">
-      <details class="glass rounded-2xl p-5 group">
-        <summary class="cursor-pointer flex items-center justify-between font-medium text-lg">
+<section id="faq" class="relative bg-ink-950 py-24 md:py-32">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="font-display text-[clamp(48px,7vw,110px)] leading-[0.85] mb-12">
+      Preguntas.<br/>Respuestas.
+    </h2>
+    <div class="space-y-3">
+      <details class="border-b border-white/10 py-5 group">
+        <summary class="cursor-pointer flex justify-between items-center text-xl md:text-2xl font-display">
           ¿Cuánto cuesta usar Turbo?
-          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-3xl">+</span>
         </summary>
-        <p class="text-white/60 mt-3 leading-relaxed">Turbo es 100% gratis para usuarios. Las reservas en la versión MVP no tienen comisión.</p>
+        <p class="text-white/55 mt-3">Turbo es 100% gratis para usuarios. Las reservas en la versión MVP no tienen comisión.</p>
       </details>
-      <details class="glass rounded-2xl p-5 group">
-        <summary class="cursor-pointer flex items-center justify-between font-medium text-lg">
+      <details class="border-b border-white/10 py-5 group">
+        <summary class="cursor-pointer flex justify-between items-center text-xl md:text-2xl font-display">
           ¿Funciona sin conexión?
-          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-3xl">+</span>
         </summary>
-        <p class="text-white/60 mt-3 leading-relaxed">Sí, los favoritos y las reservas confirmadas quedan disponibles offline. La búsqueda requiere internet.</p>
+        <p class="text-white/55 mt-3">Sí, favoritos y reservas confirmadas quedan disponibles offline. La búsqueda requiere internet.</p>
       </details>
-      <details class="glass rounded-2xl p-5 group">
-        <summary class="cursor-pointer flex items-center justify-between font-medium text-lg">
+      <details class="border-b border-white/10 py-5 group">
+        <summary class="cursor-pointer flex justify-between items-center text-xl md:text-2xl font-display">
           ¿Cómo verifican los lugares?
-          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-3xl">+</span>
         </summary>
-        <p class="text-white/60 mt-3 leading-relaxed">Cada negocio pasa por un equipo de curación local que valida ubicación, horarios y servicios antes de ser publicado.</p>
+        <p class="text-white/55 mt-3">Cada negocio pasa por un equipo de curación local que valida ubicación, horarios y servicios antes de publicarse.</p>
       </details>
-      <details class="glass rounded-2xl p-5 group">
-        <summary class="cursor-pointer flex items-center justify-between font-medium text-lg">
-          ¿Tienen versión para iOS y Android?
-          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+      <details class="border-b border-white/10 py-5 group">
+        <summary class="cursor-pointer flex justify-between items-center text-xl md:text-2xl font-display">
+          ¿iOS y Android?
+          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-3xl">+</span>
         </summary>
-        <p class="text-white/60 mt-3 leading-relaxed">Sí — construido con Flutter, una sola base de código para ambas plataformas. Próximamente también web.</p>
+        <p class="text-white/55 mt-3">Sí — construido con Flutter, una sola base para ambas plataformas. Web próximamente.</p>
       </details>
-      <details class="glass rounded-2xl p-5 group">
-        <summary class="cursor-pointer flex items-center justify-between font-medium text-lg">
+      <details class="border-b border-white/10 py-5 group">
+        <summary class="cursor-pointer flex justify-between items-center text-xl md:text-2xl font-display">
           ¿Cómo registro mi negocio?
-          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+          <span class="text-turbo-500 group-open:rotate-45 transition-transform text-3xl">+</span>
         </summary>
-        <p class="text-white/60 mt-3 leading-relaxed">Escríbenos a <a href="mailto:hola@turbo.cu" class="text-turbo-400 underline">hola@turbo.cu</a> con tu nombre, ubicación y categoría. Onboarding gratis.</p>
+        <p class="text-white/55 mt-3">Llena el formulario en la sección "Para Negocios" o escríbenos a <a href="mailto:hola@turbo.cu" class="text-turbo-400 underline">hola@turbo.cu</a>. Onboarding gratis.</p>
       </details>
     </div>
   </div>
 </section>
 
 <!-- ============== CTA / DOWNLOAD ============== -->
-<section id="download" class="relative py-32">
-  <div class="max-w-5xl mx-auto px-6">
-    <div class="relative rounded-[2.5rem] p-12 md:p-16 overflow-hidden text-center"
-         style="background: radial-gradient(circle at 20% 20%, rgba(255,0,51,.4), transparent 60%), radial-gradient(circle at 80% 80%, rgba(122,26,255,.35), transparent 60%), #0d0c10;
-                border: 1px solid rgba(255,255,255,.08);">
-      <div class="absolute inset-0 grid-bg opacity-50"></div>
-
-      <div class="relative">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-medium text-white/80">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Early access abierto
-        </div>
-        <h2 class="font-display font-bold text-4xl md:text-6xl lg:text-7xl mt-6 tracking-tight">
-          Descarga <span class="red-text">Turbo</span> y empieza<br/> a vivir Cuba diferente.
-        </h2>
-        <p class="text-white/60 mt-6 text-lg max-w-2xl mx-auto">
-          Únete a miles de usuarios que ya descubren, reservan y comparten lo mejor de la isla.
-        </p>
-
-        <div class="mt-10 flex flex-wrap gap-4 justify-center">
-          <a href="#" class="btn-primary px-8 py-4 rounded-full font-semibold inline-flex items-center gap-2">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-            Descargar para iOS
-          </a>
-          <a href="#" class="btn-ghost px-8 py-4 rounded-full font-semibold inline-flex items-center gap-2">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.2c-.4.2-.6.6-.6 1.1V21.7c0 .5.2.9.6 1.1l11.1-10.8L3.6 1.2zm12.8 9.6L18.9 8.4 5.4 1l11 9.8zm0 2.4L16.4 13l-11 9.8L18.9 15.6l-2.5-2.4zm5-3.6c.7.4.7 1.4 0 1.8L19 12.4 16 9.4l5.4-2.2z"/></svg>
-            Descargar para Android
-          </a>
-        </div>
-      </div>
+<section id="download" class="relative bg-turbo-600 py-24 md:py-40 overflow-hidden">
+  <div class="absolute -bottom-20 -left-20 w-[500px] h-[500px] rounded-full opacity-30" style="background:radial-gradient(circle,#fff 0%,transparent 60%); filter:blur(80px);"></div>
+  <div class="max-w-[1400px] mx-auto px-6 relative">
+    <h2 class="font-display text-[clamp(72px,14vw,240px)] leading-[0.82]">
+      Descarga<br/>Turbo.<br/><span class="num-outline" style="-webkit-text-stroke-color:rgba(255,255,255,.5);">Vive Cuba.</span>
+    </h2>
+    <p class="text-white/85 text-lg md:text-xl max-w-xl mt-10">
+      Únete a miles de usuarios que ya descubren, reservan y comparten lo mejor de la isla.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-10">
+      <a href="#" class="btn-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>App Store</a>
+      <a href="#" class="btn-pill" style="background:rgba(0,0,0,.85); color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.2L14.7 12 3.6 22.8c-.4-.2-.6-.6-.6-1.1V2.3c0-.5.2-.9.6-1.1zM16 13.4l3-3 2.4 1.4c.7.4.7 1.4 0 1.8L19 15z"/></svg>Google Play</a>
     </div>
   </div>
 </section>
 
 <!-- ============== FOOTER ============== -->
-<footer class="border-t border-white/5 py-14">
-  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+<footer class="bg-ink-950 py-12 border-t border-white/5">
+  <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-8">
     <div class="md:col-span-2">
       <img src="assets/Turbo_Marca_7.svg" alt="Turbo" class="h-8 w-auto" />
-      <p class="text-white/50 mt-4 max-w-sm leading-relaxed">
-        Cuba's Discovery & Booking Platform. Hecho en Cuba, para Cuba 🇨🇺
-      </p>
-      <p class="text-white/30 text-sm mt-6">© 2026 Softbusinezz · Turbo Team</p>
+      <p class="text-white/45 mt-4 max-w-sm text-sm">Cuba's Discovery & Booking Platform. Hecho en Cuba 🇨🇺</p>
+      <p class="text-white/25 text-xs mt-6">© 2026 Softbusinezz · Turbo Team</p>
     </div>
-
     <div>
-      <div class="text-white/40 text-xs uppercase tracking-widest font-semibold">Producto</div>
-      <ul class="mt-4 space-y-2 text-sm text-white/70">
-        <li><a href="#features" class="hover:text-white transition">Features</a></li>
+      <div class="text-[10px] uppercase tracking-widest text-white/35 font-bold">Producto</div>
+      <ul class="mt-4 space-y-2 text-sm text-white/65">
+        <li><a href="#discover" class="hover:text-white transition">Features</a></li>
         <li><a href="#categories" class="hover:text-white transition">Categorías</a></li>
         <li><a href="#business" class="hover:text-white transition">Para Negocios</a></li>
         <li><a href="#download" class="hover:text-white transition">Descargar</a></li>
-        <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
       </ul>
     </div>
-
     <div>
-      <div class="text-white/40 text-xs uppercase tracking-widest font-semibold">Compañía</div>
-      <ul class="mt-4 space-y-2 text-sm text-white/70">
+      <div class="text-[10px] uppercase tracking-widest text-white/35 font-bold">Compañía</div>
+      <ul class="mt-4 space-y-2 text-sm text-white/65">
         <li><a href="mailto:hola@turbo.cu" class="hover:text-white transition">hola@turbo.cu</a></li>
         <li><a href="https://github.com/Turbo-Team-Org/Turbo_App" target="_blank" class="hover:text-white transition">GitHub</a></li>
         <li><a href="#" class="hover:text-white transition">Privacidad</a></li>
@@ -909,33 +708,50 @@
   </div>
 </footer>
 
-<!-- ============== SCRIPTS ============== -->
 <script>
-  // Smooth scroll via Lenis
-  const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+  // Smooth scroll
+  const lenis = new Lenis({ duration: 1.15, smoothWheel: true, lerp: 0.08 });
   function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
   requestAnimationFrame(raf);
 
-  // GSAP scroll reveal
   gsap.registerPlugin(ScrollTrigger);
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    gsap.to(el, {
-      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: (i % 6) * 0.05,
-      scrollTrigger: { trigger: el, start: 'top 88%' }
-    });
+  lenis.on('scroll', ScrollTrigger.update);
+
+  // Hero word reveal
+  gsap.to('.hero-w', { y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.1 });
+
+  // ===== Pinned panels (Cash.app style) =====
+  const panels  = document.querySelectorAll('.pin-panel');
+  const screens = document.querySelectorAll('.pin-screen');
+  const dots    = document.querySelectorAll('.pin-dot');
+  const total   = panels.length; // 6
+  const colors  = ['#0a0a0a','#161618','#0a0a0a','#5c0014','#161618','#ff003d'];
+  const bodyBg  = document.querySelector('.pin-section');
+
+  function setPanel(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    panels.forEach((p,idx) => p.classList.toggle('active', idx === i));
+    screens.forEach((s,idx) => s.classList.toggle('active', idx === i));
+    dots.forEach((d,idx) => d.classList.toggle('on', idx === i));
+    bodyBg.style.backgroundColor = colors[i];
+  }
+  setPanel(0);
+
+  ScrollTrigger.create({
+    trigger: '.pin-section',
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: (self) => {
+      const i = Math.floor(self.progress * total);
+      setPanel(i);
+    },
   });
 
-  // Parallax phone in hero
-  gsap.to('#phone-main', {
-    y: -60, rotate: -1, ease: 'none',
-    scrollTrigger: { trigger: '#phone-main', start: 'top 70%', end: 'bottom top', scrub: 1 }
-  });
-
-  // Counters
+  // ===== Counters =====
   document.querySelectorAll('[data-counter]').forEach(el => {
     const target = parseInt(el.dataset.counter);
     ScrollTrigger.create({
-      trigger: el, start: 'top 85%', once: true,
+      trigger: el, start: 'top 88%', once: true,
       onEnter: () => {
         gsap.to({ v: 0 }, {
           v: target, duration: 1.8, ease: 'power3.out',
@@ -945,59 +761,54 @@
     });
   });
 
-  // Chart.js — growth chart
+  // ===== Growth chart =====
   const ctx = document.getElementById('growth-chart').getContext('2d');
   const labelsFull = ['Jul','Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun'];
-  const placesFull = [60, 95, 140, 210, 290, 380, 470, 560, 640, 720, 800, 870];
-  const reservesFull= [10, 22, 38, 70, 120, 180, 260, 360, 470, 590, 720, 880];
+  const placesFull  = [60,95,140,210,290,380,470,560,640,720,800,870];
+  const reservesFull= [10,22,38,70,120,180,260,360,470,590,720,880];
 
-  const gradPlaces = ctx.createLinearGradient(0,0,0,300);
-  gradPlaces.addColorStop(0,'rgba(255,0,51,0.55)');
-  gradPlaces.addColorStop(1,'rgba(255,0,51,0)');
-  const gradReserves = ctx.createLinearGradient(0,0,0,300);
-  gradReserves.addColorStop(0,'rgba(167,139,250,0.45)');
-  gradReserves.addColorStop(1,'rgba(167,139,250,0)');
+  const g1 = ctx.createLinearGradient(0,0,0,300);
+  g1.addColorStop(0,'rgba(255,0,61,0.4)'); g1.addColorStop(1,'rgba(255,0,61,0)');
+  const g2 = ctx.createLinearGradient(0,0,0,300);
+  g2.addColorStop(0,'rgba(10,10,10,0.25)'); g2.addColorStop(1,'rgba(10,10,10,0)');
 
   const chart = new Chart(ctx, {
     type: 'line',
     data: {
       labels: labelsFull.slice(-6),
       datasets: [
-        { label: 'Lugares', data: placesFull.slice(-6),
-          borderColor: '#ff0033', backgroundColor: gradPlaces,
-          fill: true, tension: 0.4, borderWidth: 3, pointRadius: 0, pointHoverRadius: 6, pointHoverBackgroundColor:'#ff0033' },
-        { label: 'Reservas', data: reservesFull.slice(-6),
-          borderColor: '#a78bfa', backgroundColor: gradReserves,
-          fill: true, tension: 0.4, borderWidth: 3, pointRadius: 0, pointHoverRadius: 6, pointHoverBackgroundColor:'#a78bfa' },
+        { label:'Lugares', data:placesFull.slice(-6),
+          borderColor:'#ff003d', backgroundColor:g1, fill:true, tension:0.45,
+          borderWidth:3, pointRadius:0, pointHoverRadius:6 },
+        { label:'Reservas', data:reservesFull.slice(-6),
+          borderColor:'#0a0a0a', backgroundColor:g2, fill:true, tension:0.45,
+          borderWidth:3, pointRadius:0, pointHoverRadius:6 },
       ]
     },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: 'rgba(13,12,16,0.95)',
-          borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
-          padding: 12, titleColor:'#fff', bodyColor:'#cbd5e1', cornerRadius: 12, displayColors: true,
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#0a0a0a', titleColor:'#fff', bodyColor:'#fff',
+          padding:12, cornerRadius:12, displayColors:true, borderWidth:0,
         }
       },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.4)' } },
-        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: 'rgba(255,255,255,0.4)' } },
+      scales:{
+        x:{ grid:{display:false}, ticks:{color:'rgba(10,10,10,0.4)'} },
+        y:{ grid:{color:'rgba(10,10,10,0.06)'}, ticks:{color:'rgba(10,10,10,0.4)'} },
       }
     }
   });
-
-  // Toggle range
   document.querySelectorAll('#chart-toggle button').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#chart-toggle button').forEach(b => {
         b.classList.remove('bg-turbo-600','text-white');
-        b.classList.add('text-white/60');
+        b.classList.add('text-ink-950/60');
       });
       btn.classList.add('bg-turbo-600','text-white');
-      btn.classList.remove('text-white/60');
+      btn.classList.remove('text-ink-950/60');
       const r = parseInt(btn.dataset.range);
       chart.data.labels = labelsFull.slice(-r);
       chart.data.datasets[0].data = placesFull.slice(-r);
@@ -1006,46 +817,23 @@
     });
   });
 
-  // Mini biz dashboard chart
-  const bizCtx = document.getElementById('biz-chart').getContext('2d');
-  const bizGrad = bizCtx.createLinearGradient(0, 0, 0, 130);
-  bizGrad.addColorStop(0, 'rgba(255,0,51,0.55)');
-  bizGrad.addColorStop(1, 'rgba(255,0,51,0)');
-  new Chart(bizCtx, {
-    type: 'bar',
-    data: {
-      labels: ['L','M','X','J','V','S','D'],
-      datasets: [{
-        data: [12, 19, 14, 22, 28, 38, 42],
-        backgroundColor: bizGrad,
-        borderColor: '#ff0033',
-        borderWidth: 0,
-        borderRadius: 6,
-        barThickness: 14,
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: {
-        backgroundColor: 'rgba(13,12,16,0.95)', borderColor: 'rgba(255,255,255,0.1)',
-        borderWidth: 1, padding: 10, cornerRadius: 10, displayColors: false,
-        callbacks: { label: (c) => `${c.parsed.y} reservas` }
+  // ===== Business mini chart =====
+  const bctx = document.getElementById('biz-chart').getContext('2d');
+  const bg = bctx.createLinearGradient(0,0,0,110);
+  bg.addColorStop(0,'rgba(255,0,61,0.65)'); bg.addColorStop(1,'rgba(255,0,61,0.05)');
+  new Chart(bctx, {
+    type:'bar',
+    data:{ labels:['L','M','X','J','V','S','D'], datasets:[{
+      data:[12,19,14,22,28,38,42], backgroundColor:bg, borderRadius:6, barThickness:12
+    }]},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{
+        backgroundColor:'#0a0a0a', padding:10, cornerRadius:10, displayColors:false,
+        callbacks:{ label:c=>`${c.parsed.y} reservas` }
       }},
-      scales: {
-        x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 10 } } },
-        y: { display: false }
-      }
+      scales:{ x:{grid:{display:false}, ticks:{color:'rgba(255,255,255,.4)', font:{size:10}}}, y:{display:false}}
     }
-  });
-
-  // Subtle mouse-parallax on hero blobs
-  const blobs = document.querySelectorAll('.blob');
-  window.addEventListener('mousemove', (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 30;
-    const y = (e.clientY / window.innerHeight - 0.5) * 30;
-    blobs.forEach((b,i) => {
-      b.style.transform = `translate(${x * (i%2 ? -1 : 1)}px, ${y * (i%2 ? -1 : 1)}px)`;
-    });
   });
 </script>
 </body>
