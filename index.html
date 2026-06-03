@@ -18,7 +18,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 
 <script>
   tailwind.config = {
@@ -63,12 +63,38 @@
     width:96px; height:24px; background:#0a0a0a; border-radius:999px; z-index:5;
   }
   .phone-screens { position:relative; border-radius:32px; overflow:hidden; aspect-ratio: 9 / 19.5; }
-  .phone-screens > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .6s ease; }
-  .phone-screens > img.active { opacity:1; }
+  .phone-screens > img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transform: translateY(8%) scale(1.06);
+    transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
+    will-change: opacity, transform;
+  }
+  .phone-screens > img.active { opacity:1; transform: translateY(0) scale(1); z-index:2; }
+  /* leaving screen slides up & out (cash.app-style swap) */
+  .phone-screens > img.leaving { opacity:0; transform: translateY(-8%) scale(.96); z-index:1; }
+  /* subtle scroll-driven float on the pinned phone */
+  .phone-float { transition: transform .6s cubic-bezier(.22,1,.36,1); will-change: transform; }
+
+  /* gentle idle float on the hero phone */
+  @keyframes hero-float {
+    0%,100% { transform: rotate(-3deg) translateY(0); }
+    50%     { transform: rotate(-3deg) translateY(-14px); }
+  }
+  .hero-phone { animation: hero-float 6s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-phone { animation: none; }
+    .phone-screens > img, .pin-panel, .phone-float { transition: none !important; }
+  }
 
   /* Pinned section panels */
-  .pin-panel { position:absolute; inset:0; display:flex; align-items:center; opacity:0; pointer-events:none; transition: opacity .6s ease; }
-  .pin-panel.active { opacity:1; pointer-events:auto; }
+  .pin-panel {
+    position:absolute; inset:0; display:flex; align-items:center;
+    opacity:0; pointer-events:none; transform: translateY(28px);
+    transition: opacity .55s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
+    will-change: opacity, transform;
+  }
+  .pin-panel.active { opacity:1; pointer-events:auto; transform: translateY(0); }
 
   /* Background color blocks */
   .bg-block { transition: background-color .8s ease, color .8s ease; }
@@ -181,9 +207,11 @@
 
     <!-- Hero phone -->
     <div class="lg:col-span-5 flex justify-center lg:justify-end">
-      <div class="phone-shell w-[260px] md:w-[300px]" style="transform: rotate(-3deg);">
+      <div class="phone-shell hero-phone w-[260px] md:w-[300px]">
         <div class="phone-screens">
           <img src="assets/screen2.png" class="active" alt="Turbo Home"/>
+          <img src="assets/screen3.png" alt="Turbo Reservas"/>
+          <img src="assets/screen_categorias.png" alt="Turbo Categorías"/>
         </div>
       </div>
     </div>
@@ -303,7 +331,7 @@
 
       <!-- Right: Phone (stays put) -->
       <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
-        <div class="phone-shell w-[270px] md:w-[320px]">
+        <div class="phone-shell phone-float w-[270px] md:w-[320px]" id="pin-phone">
           <div class="phone-screens">
             <img src="assets/screen2.png" class="pin-screen active" data-i="0" alt=""/>
             <img src="assets/screen_categorias.png" class="pin-screen" data-i="1" alt=""/>
@@ -709,31 +737,59 @@
 </footer>
 
 <script>
-  // Smooth scroll
-  const lenis = new Lenis({ duration: 1.15, smoothWheel: true, lerp: 0.08 });
-  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
+  // Smooth scroll (optional — site stays fully functional if Lenis fails to load)
+  let lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true, lerp: 0.08 });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
 
   gsap.registerPlugin(ScrollTrigger);
-  lenis.on('scroll', ScrollTrigger.update);
+  if (lenis) lenis.on('scroll', ScrollTrigger.update);
 
   // Hero word reveal
   gsap.to('.hero-w', { y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.1 });
+
+  // Hero auto-cycling screens (cash.app-style swap)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroShots = document.querySelectorAll('.hero-phone .phone-screens > img');
+  if (heroShots.length > 1 && !reduceMotion) {
+    let hi = 0;
+    setInterval(() => {
+      const prev = hi;
+      hi = (hi + 1) % heroShots.length;
+      heroShots.forEach((s, idx) => {
+        if (idx === hi) { s.classList.add('active'); s.classList.remove('leaving'); }
+        else if (idx === prev) { s.classList.remove('active'); s.classList.add('leaving'); }
+        else { s.classList.remove('active','leaving'); }
+      });
+    }, 3200);
+  }
 
   // ===== Pinned panels (Cash.app style) =====
   const panels  = document.querySelectorAll('.pin-panel');
   const screens = document.querySelectorAll('.pin-screen');
   const dots    = document.querySelectorAll('.pin-dot');
+  const pinPhone= document.getElementById('pin-phone');
   const total   = panels.length; // 6
   const colors  = ['#0a0a0a','#161618','#0a0a0a','#5c0014','#161618','#ff003d'];
   const bodyBg  = document.querySelector('.pin-section');
+  let current   = -1;
 
   function setPanel(i) {
     i = Math.max(0, Math.min(total - 1, i));
+    if (i === current) return;
     panels.forEach((p,idx) => p.classList.toggle('active', idx === i));
-    screens.forEach((s,idx) => s.classList.toggle('active', idx === i));
     dots.forEach((d,idx) => d.classList.toggle('on', idx === i));
+    // Directional screen swap: outgoing slides out, incoming slides in.
+    screens.forEach((s,idx) => {
+      if (idx === i) { s.classList.add('active'); s.classList.remove('leaving'); }
+      else if (idx === current) { s.classList.remove('active'); s.classList.add('leaving'); }
+      else { s.classList.remove('active','leaving'); }
+    });
     bodyBg.style.backgroundColor = colors[i];
+    current = i;
   }
   setPanel(0);
 
@@ -742,8 +798,16 @@
     start: 'top top',
     end: 'bottom bottom',
     onUpdate: (self) => {
-      const i = Math.floor(self.progress * total);
+      // segment index across the pinned scroll
+      const i = Math.min(total - 1, Math.floor(self.progress * total));
       setPanel(i);
+      // subtle scroll-driven tilt + float on the phone
+      if (pinPhone) {
+        const t = self.progress;            // 0 → 1
+        const rot = (t - 0.5) * 8;          // -4deg → +4deg
+        const y   = Math.sin(t * Math.PI) * -14; // gentle rise then settle
+        pinPhone.style.transform = `rotate(${rot.toFixed(2)}deg) translateY(${y.toFixed(1)}px)`;
+      }
     },
   });
 
